@@ -3,3 +3,6 @@
 .env.*
 !.env.example
 .env*.local
+
+# Library ids stay out of this public repo
+scripts/libraries.json

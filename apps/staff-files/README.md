@@ -23,6 +23,47 @@ Scanned PDFs have no text layer and come back empty.
 
 ## Set up
 
+### With the setup script (recommended)
+
+`scripts/setup.sh` does the Entra and Vercel steps from your own computer.
+It asks before each change, can be run again safely, and pipes the Entra
+client secret straight into Vercel without printing it.
+
+You need the Azure CLI, the Vercel CLI, `jq` and `openssl`, and an Entra
+account that can grant admin consent.
+
+```
+az login --allow-no-subscriptions
+vercel login
+cd apps/staff-files
+
+# 1. Find the libraries. Run once per SharePoint site.
+scripts/setup.sh drives https://mobilebaykeeper.sharepoint.com/sites/<site>
+
+# 2. List the ones Claude may read. This file is git-ignored.
+cp scripts/libraries.example.json scripts/libraries.json
+#    edit it: one entry per library, with the driveId from step 1
+scripts/setup.sh libraries
+
+# 3. Everything else: Vercel project, Entra app, consent, group, secret,
+#    Vercel settings, production deploy, live check.
+scripts/setup.sh all
+```
+
+The defaults are the project name `mbk-staff-files`, the URL
+`https://mbk-staff-files.vercel.app`, and the group `Claude - MBK Libraries`.
+Set `PROJECT_NAME`, `SITE_URL`, `GROUP_NAME` or `VERCEL_SCOPE` to change
+them. If Vercel gives the project a different URL, `check` stops and says so.
+Rerun with `SITE_URL` set to the real URL, then `entra`, `vercel-env` and
+`deploy`.
+
+Then add people to the group, and do step 4 below in Claude.
+
+Run `scripts/setup.sh rotate-secret` before the client secret expires (one
+year out; the script prints the date).
+
+### By hand
+
 ### 1. Entra app registration
 
 1. Entra admin center > App registrations > New registration.
