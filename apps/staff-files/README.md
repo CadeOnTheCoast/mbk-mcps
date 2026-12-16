@@ -57,14 +57,14 @@ them. If Vercel gives the project a different URL, `check` stops and says so.
 Rerun with `SITE_URL` set to the real URL, then `entra`, `vercel-env` and
 `deploy`.
 
-Then add people to the group, and do step 4 below in Claude.
+Then add people to the group, and do step 4 below ("Claude").
 
 Run `scripts/setup.sh rotate-secret` before the client secret expires (one
 year out; the script prints the date).
 
 ### By hand
 
-### 1. Entra app registration
+#### 1. Entra app registration
 
 1. Entra admin center > App registrations > New registration.
    - Name: `MBK Staff Files for Claude`
@@ -79,7 +79,7 @@ year out; the script prints the date).
    Assignment required: **Yes**. Users and groups > add the group that should
    have access (for example `Claude - MBK Libraries`).
 
-### 2. Find the library ids
+#### 2. Find the library ids
 
 In Graph Explorer, signed in as an admin, run:
 
@@ -92,7 +92,7 @@ one folder, add `"folder": "Path/In/Library"`.
 
 Keep these ids in Vercel, not in this repo. The repo is public.
 
-### 3. Vercel
+#### 3. Vercel
 
 1. New Vercel project from this repo with **Root Directory** `apps/staff-files`.
 2. Add every variable in `.env.example`. Generate the token key with
@@ -100,7 +100,7 @@ Keep these ids in Vercel, not in this repo. The repo is public.
 3. Deploy, then set `NEXT_PUBLIC_SITE_URL` to the deployment URL and redeploy.
    It must match the redirect URI in Entra.
 
-### 4. Claude
+#### 4. Claude
 
 1. An org Owner: Organization settings > Connectors > Add > Custom, with the
    server URL `https://<your-deployment>/api/mcp`.
