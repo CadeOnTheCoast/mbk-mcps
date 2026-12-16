@@ -6,7 +6,10 @@
   ],
   "scripts": {
     "dev:ea": "npm run dev --workspace=apps/everyaction",
-    "build:ea": "npm run build --workspace=apps/everyaction"
+    "build:ea": "npm run build --workspace=apps/everyaction",
+    "dev:files": "npm run dev --workspace=apps/staff-files",
+    "build:files": "npm run build --workspace=apps/staff-files",
+    "test:files": "npm test --workspace=apps/staff-files"
   },
   "devDependencies": {
     "@types/node": "^25.9.3",

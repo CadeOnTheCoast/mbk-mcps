@@ -8,6 +8,7 @@ standalone Vercel project with its own set of tools.
 | App | Description | Vercel URL |
 |-----|-------------|------------|
 | `apps/everyaction` | EveryAction CRM integration | TBD after first deploy |
+| `apps/staff-files` | Read-only SharePoint libraries, each person signed in as themselves | Not deployed yet |
 
 ## Adding a new MCP
 
@@ -19,7 +20,10 @@ standalone Vercel project with its own set of tools.
 
 ## Auth model
 
-Each app uses a shared `client_credentials` OAuth flow. Staff configure the
+`apps/staff-files` is the exception: each person signs in with their own
+Microsoft account (delegated permissions only). See its README.
+
+The other apps use a shared `client_credentials` OAuth flow. Staff configure the
 connector once in Claude.ai with the shared client ID and secret. The token
 endpoint validates the secret and returns a bearer token. All tool calls require
 that token.
