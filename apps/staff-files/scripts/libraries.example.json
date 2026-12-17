@@ -1,0 +1,15 @@
+[
+  {
+    "key": "comms",
+    "name": "Communications",
+    "driveId": "b!REPLACE_WITH_DRIVE_ID",
+    "description": "Comms docs and press materials"
+  },
+  {
+    "key": "currents",
+    "name": "Currents",
+    "driveId": "b!REPLACE_WITH_DRIVE_ID",
+    "folder": "Currents",
+    "description": "Currents newsletter PDFs"
+  }
+]
